@@ -2,7 +2,6 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow" data-publish>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Кедровый Терем · дома и бани из кедра в Калуге</title>
 <meta name="description" content="Срубы домов и бань из сибирского кедра в Калуге: своё производство в Абакане, сборка на участке, кровля из гонта, отделка. Цена по этапам – от 32 250 ₽ за м².">
@@ -121,6 +120,7 @@
   .title__price span { display: block; color: var(--v-ink-soft); }
   .title__foot { position: relative; z-index: 6; display: flex; justify-content: space-between; align-items: end; gap: var(--v-4); padding-top: var(--v-4); border-top: 1px solid var(--v-hair-strong); font-size: var(--v-t-sm); color: var(--v-ink-soft); }
   .title__foot b { font-family: var(--v-font-display); font-weight: 600; color: var(--v-accent); font-variant-numeric: tabular-nums; margin-right: .6em; }
+  .only-mob { display: none; }
   /* подпись состояния: справа внизу, четыре варианта стопкой, активный виден. Меняется вместе с кадром */
   .cover__state { display: grid; text-align: right; color: var(--v-ink); font-weight: 500; }
   .cover__state span { grid-area: 1 / 1; opacity: 0; transform: translateY(5px); white-space: nowrap;
@@ -139,6 +139,7 @@
     .cover { height: auto !important; background: var(--v-canvas); }
     .cover [data-v-stage] { position: static !important; height: auto; overflow: visible; display: flex; flex-direction: column; }
     .cover__stack { position: relative; inset: auto; height: 54svh; flex: none; }
+    .cover__img:not(:last-child) { display: none; }   /* на телефоне оставляем только готовый терем: этапы не успевают пролистаться */
     .cover__scrim { display: none; }
     .cover .title { position: static; height: auto; padding-block: var(--v-4) var(--v-5); justify-content: flex-start; }
     .title__head { flex-direction: row; align-items: baseline; gap: var(--v-2); padding-bottom: var(--v-3); }
@@ -152,8 +153,8 @@
     .title__foot { display: flex; justify-content: flex-start; padding-top: var(--v-4); border-top: 0; }
     .title__foot > span { font-size: var(--v-t-xs); }
     .cover__state, .cover__scale { display: none; }   /* сцена на телефоне статична – подписи этапов не нужны */
-    /* лента глав: первый кадр по одной левой линии с заголовком и текстом */
-    .toc ol { margin-inline: 0; padding-inline: 0 var(--v-gutter); }
+    .only-desk { display: none; }
+    .only-mob { display: inline; }
     /* появление без сдвига: кадр не уезжает за край, пока идёт анимация */
     [data-v-reveal] { transform: none !important; opacity: 1 !important; }   /* кадр виден сразу, без ожидания анимации */
   }
@@ -187,7 +188,7 @@
     .toc__head { flex-direction: column; align-items: start; gap: var(--v-2); }
     .toc__head p { text-align: left; }
     .toc ol { grid-auto-flow: column; grid-auto-columns: 44%; grid-template-columns: none; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: var(--v-2);
-      margin-inline: calc(-1 * var(--v-gutter)); padding-inline: var(--v-gutter); scrollbar-width: none; }
+      margin-inline: 0; padding-inline: 0 var(--v-gutter); scrollbar-width: none; }
     .toc ol::-webkit-scrollbar { display: none; }
     .toc li { scroll-snap-align: start; }
   }
@@ -472,7 +473,8 @@
             </div>
           </div>
           <div class="title__foot">
-            <span><b>0.1</b>Один двор, четыре состояния · этапы показаны визуализацией</span>
+            <span class="only-desk"><b>0.1</b>Один двор, четыре состояния · этапы показаны визуализацией</span>
+            <span class="only-mob"><b>0.1</b>Терем из кедра · Калуга</span>
             <p class="cover__state" id="coverState" aria-live="polite">
               <span class="is-on"><i>Этап</i><b>05</b>Сдача по акту</span>
               <span><i>Этап</i><b>02</b>Сборка</span>
@@ -659,7 +661,7 @@
         <div class="spread spread--flip">
           <figure class="spread__fig" data-v-reveal="right" data-v-reveal-at="0.1 0.42">
             <!-- заменить на фото реального объекта в день сдачи -->
-            <div class="fig"><div data-v-parallax="0.4"><img src="assets/house-new.webp" alt="Дом из бревна с гаражом, зима" width="1600" height="889" loading="lazy" decoding="async"></div></div>
+            <div class="fig"><div data-v-parallax="0.4"><img src="assets/house-new.webp" alt="Дом из бревна с гаражом, зима" width="1600" height="889" loading="eager" decoding="async"></div></div>
             <figcaption><b>5.1</b><span>Дом из бревна с гаражом: финальный обход перед сдачей.</span></figcaption>
           </figure>
           <div class="spread__copy" data-v-in data-v-stagger="70">
