@@ -156,7 +156,8 @@
     .only-desk { display: none; }
     .only-mob { display: inline; }
     /* появление без сдвига: кадр не уезжает за край, пока идёт анимация */
-    [data-v-reveal] { transform: none !important; opacity: 1 !important; }   /* кадр виден сразу, без ожидания анимации */
+    /* появление кадра = шторка clip-path; на телефоне снимаем её совсем, иначе фото и подпись стоят полуоткрытыми */
+    .v-page [data-v-reveal] { clip-path: none !important; transform: none !important; opacity: 1 !important; }
   }
   @media (max-width: 600px) {
     .title__head .v-label { display: none; }   /* подпись в шапке не помещается: она есть ниже, лейблом */
